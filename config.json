@@ -1,0 +1,43 @@
+{
+  "raw_path": "/home/gpuadmin/ykjeong/another/data/LD2011_2014.txt",
+
+  "split": {
+    "train_end": "2013-12-31",
+    "val_end":   "2014-03-31",
+    "gap_days":  28
+  },
+
+  "lstm": {
+    "seq":            28,
+    "hidden":         48,
+    "num_layers":     2,
+    "dropout":        0.25,
+    "grad_clip_norm": 1.0,
+    "horizon":        7
+  },
+
+  "blend": {
+    "alpha": 0.75
+  },
+
+  "stage2": {
+    "degrade_thresh_pct": 20.0
+  },
+
+  "training": {
+    "cal_n_days":    60,
+    "lstm_epochs":   120,
+    "patience":      15,
+    "batch_size_tr": 512,
+    "batch_size_va": 1024,
+    "lr":            0.002
+  },
+
+  "two_phase": {
+    "enabled":        true,
+    "finetune_epochs": 20,
+    "finetune_lr_ratio": 0.1
+  },
+
+  "seed": 42
+}

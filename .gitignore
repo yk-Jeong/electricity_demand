@@ -1,0 +1,6 @@
+.git
+.env
+
+app/__pycache__
+data/
+.claude/
