@@ -10,6 +10,7 @@ POST /predict                  → PredictRequest → PredictResponse
 
 from datetime import date
 from pydantic import BaseModel, Field, model_validator
+from app.predictor import SEQ
 
 
 # ── /predict request / response ────────────────────────────────────────────────
@@ -41,9 +42,9 @@ class PredictRequest(BaseModel):
 
     @model_validator(mode="after")
     def _check_history_length(self) -> "PredictRequest":
-        if len(self.history) < 365:
+        if len(self.history) < 365 + SEQ:
             raise ValueError(
-                f"history must contain at least 365 records; got {len(self.history)}"
+                f"Need at least {365 + SEQ} history rows; got {len(self.history)}"
             )
         return self
 

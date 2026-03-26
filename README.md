@@ -1,5 +1,6 @@
 # Backend Learning Plan for AI Engineers
 **Goal**: Build a production-grade ML serving backend as a portfolio project
+
 **Duration**: 12 weeks · 4hrs/week · Output: 1 complete GitHub repository
 
 ---
